@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OddsScore AI</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080d19">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><div><h1>⚽ OddsScore AI</h1><p>Market odds + independent data + Poisson ensemble</p></div><div id="clock" class="muted"></div></header>
+
+<section class="panel">
+<h2>🔌 Live football connection</h2>
+<div class="grid three">
+<label>API-Football API key<input id="apiKey" type="password" placeholder="Paste your private key"></label>
+<label>Timezone<input id="timezone" value="Africa/Johannesburg"></label>
+<label>League ID <span class="muted">(optional)</span><input id="league" type="number" placeholder="e.g. 39"></label>
+</div>
+<div class="actions">
+<button id="upcomingBtn">📅 Upcoming 7 days</button>
+<button id="todayBtn">Today</button>
+<button id="liveBtn">🔴 Live now</button>
+<button id="stopBtn" class="dark">Stop refresh</button>
+</div>
+<div class="toolbar">
+<label>Max matches to analyze<select id="maxMatches"><option>10</option><option selected>20</option><option>30</option></select></label>
+<label>Minimum confidence<select id="minConfidence"><option value="0">All</option><option value="6">6/10+</option><option value="7">7/10+</option><option value="8">8/10+</option></select></label>
+<label>Sort<select id="sort"><option value="confidence">Confidence</option><option value="value">Value</option><option value="kickoff">Kickoff</option></select></label>
+<label>Auto refresh<select id="refresh"><option value="0">Off</option><option value="30">30 sec</option><option selected value="60">60 sec</option><option value="120">2 min</option></select></label>
+</div>
+<p id="status">Ready. Your API key stays in this browser session and is never written into the files.</p>
+</section>
+
+<section id="summary" class="summary"></section>
+<section id="matches"></section>
+<footer>Probabilities are estimates, not guarantees. Never commit an API key to GitHub. API availability and coverage vary by league.</footer>
+</main>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script>
+</body>
+</html>
